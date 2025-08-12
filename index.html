@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EcoTour – Explore Nature</title>
+  <style>
+    /* Reset and base */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      line-height: 1.5;
+      background: #f0f8f5;
+      color: #2e3a2f;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    /* Header & Branding */
+    header {
+      background-color: #2a5934;
+      color: white;
+      padding: 1rem 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    }
+    header img.logo {
+      height: 40px;
+      width: 40px;
+      object-fit: contain;
+    }
+    header h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+    }
+
+    /* Navigation Bar */
+    nav {
+      margin-left: auto;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 1.5rem;
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 0.4rem 0.8rem;
+      border-radius: 4px;
+      transition: background-color 0.3s ease;
+    }
+    nav ul li a:hover,
+    nav ul li a:focus {
+      background-color: #4c805a;
+      outline: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      background: url('https://source.unsplash.com/1600x600/?nature,forest') no-repeat center center/cover;
+      height: 60vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.7);
+      font-size: 2.5rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 0 1rem;
+    }
+
+    /* Sections */
+    section {
+      max-width: 1000px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+    }
+    h2 {
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #2a5934;
+      border-bottom: 3px solid #4c805a;
+      padding-bottom: 0.25rem;
+      width: fit-content;
+    }
+
+    /* About Section */
+    #about p {
+      font-size: 1.1rem;
+      color: #3e4f3a;
+      max-width: 700px;
+    }
+
+    /* Gallery Section */
+    #gallery .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 1rem;
+    }
+    #gallery .gallery-grid img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 8px;
+      box-shadow: 0 2px 7px rgba(0,0,0,0.1);
+      transition: transform 0.3s ease;
+      cursor: pointer;
+    }
+    #gallery .gallery-grid img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    /* Contact Form */
+    #contact form {
+      max-width: 600px;
+      background-color: #e9f1ea;
+      padding: 1.5rem 2rem;
+      border-radius: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+    #contact form label {
+      display: block;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: #2a5934;
+    }
+    #contact form input[type="text"],
+    #contact form input[type="email"],
+    #contact form textarea {
+      width: 100%;
+      padding: 0.6rem;
+      border-radius: 5px;
+      border: 1px solid #4c805a;
+      margin-top: 0.4rem;
+      font-size: 1rem;
+      resize: vertical;
+    }
+    #contact form textarea {
+      min-height: 100px;
+    }
+    #contact form .radio-group {
+      margin-top: 0.5rem;
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+    #contact form .radio-group label {
+      font-weight: normal;
+      cursor: pointer;
+    }
+    #contact form input[type="radio"] {
+      margin-right: 0.4rem;
+      cursor: pointer;
+    }
+    #contact form button {
+      margin-top: 1.5rem;
+      background-color: #2a5934;
+      color: white;
+      padding: 0.75rem 2rem;
+      border: none;
+      border-radius: 25px;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    #contact form button:hover {
+      background-color: #4c805a;
+    }
+
+    /* Footer & Social Media */
+    footer {
+      background-color: #2a5934;
+      color: white;
+      text-align: center;
+      padding: 1rem 2rem;
+      margin-top: auto;
+    }
+    footer .social-icons {
+      margin: 0.5rem 0 1rem;
+      display: flex;
+      justify-content: center;
+      gap: 1.5rem;
+    }
+    footer .social-icons a {
+      color: white;
+      font-size: 1.5rem;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    footer .social-icons a:hover,
+    footer .social-icons a:focus {
+      color: #4c805a;
+      outline: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      header {
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+      nav ul {
+        flex-direction: column;
+        gap: 0.5rem;
+        align-items: center;
+      }
+      .hero {
+        font-size: 1.8rem;
+        height: 40vh;
+      }
+    }
+  </style>
+
+  <!-- Add fontawesome for social icons -->
+  <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <header>
+    <img src="https://cdn-icons-png.flaticon.com/512/427/427735.png" alt="EcoTour Logo" class="logo" />
+    <h1>EcoTour – Explore Nature</h1>
+    <nav>
+      <ul>
+        <li><a href="#about">About</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <section class="hero" role="img" aria-label="Forest nature banner">
+    Explore the Beauty of Nature with EcoTour
+  </section>
+
+  <section id="about">
+    <h2>About EcoTour</h2>
+    <p>EcoTour is dedicated to promoting responsible travel that connects you with nature’s wonders. Discover breathtaking landscapes, protect natural habitats, and travel sustainably.</p>
+  </section>
+
+  <section id="gallery">
+    <h2>Gallery</h2>
+    <div class="gallery-grid">
+      <img src="https://source.unsplash.com/400x300/?forest" alt="Forest" />
+      <img src="https://source.unsplash.com/400x300/?mountains" alt="Mountains" />
+      <img src="https://source.unsplash.com/400x300/?river" alt="River" />
+      <img src="https://source.unsplash.com/400x300/?wildlife" alt="Wildlife" />
+      <img src="https://source.unsplash.com/400x300/?waterfall" alt="Waterfall" />
+      <img src="https://source.unsplash.com/400x300/?sunset" alt="Sunset" />
+    </div>
+  </section>
+
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form>
+      <label for="name">Name:</label>
+      <input type="text" id="name" name="name" required />
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" name="email" required />
+
+      <label>Preferred Contact Method:</label>
+      <div class="radio-group" role="radiogroup" aria-labelledby="contact-method-label">
+        <label><input type="radio" name="contact-method" value="email" required /> Email</label>
+        <label><input type="radio" name="contact-method" value="phone" /> Phone</label>
+      </div>
+
+      <label for="message">Message:</label>
+      <textarea id="message" name="message" rows="4" required></textarea>
+
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <footer>
+    <div class="social-icons" aria-label="Social media links">
+      <a href="https://facebook.com" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-square"></i></a>
+      <a href="https://twitter.com" target="_blank" rel="noopener" aria-label="Twitter"><i class="fab fa-twitter-square"></i></a>
+      <a href="https://instagram.com" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram-square"></i></a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin"></i></a>
+    </div>
+    <p>© 2025 EcoTour. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
